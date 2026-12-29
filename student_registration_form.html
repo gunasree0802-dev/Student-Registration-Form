@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Student Registration Form</title>
+<style>
+:root{color-scheme:light;--bg:#e8eef5;--paper:#fff;--ink:#14263d;--line:#9aabc0;--accent:#1f5fbf;--on:#fff;--ok:#17693a}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0f1824;--paper:#182437;--ink:#e6edf7;--line:#4a5e7a;--accent:#7fb0ff;--on:#0f1824;--ok:#7dd8a0}}
+*{box-sizing:border-box}
+body{margin:0;padding:20px 12px;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:640px;margin:auto;background:var(--paper);border-top:8px solid var(--accent);padding:24px 20px}
+h1{margin:0 0 16px;font:700 1.7rem Georgia,serif}
+fieldset{border:0;border-top:1px solid var(--line);margin:0 0 12px;padding:12px 0;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+legend{font-weight:700;padding-right:8px}
+label{display:grid;gap:4px}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:9px;width:100%}
+:focus-visible{outline:3px solid var(--accent)}
+.full{grid-column:1/-1}
+.check{display:flex;gap:8px;align-items:center}
+.check input{width:auto}
+button{font:inherit;font-weight:700;padding:11px 20px;border-radius:4px;border:1px solid var(--accent);background:var(--accent);color:var(--on);cursor:pointer}
+button[type=reset]{background:transparent;color:var(--accent)}
+#msg{color:var(--ok);font-weight:700}
+</style>
+</head>
+<body>
+<main>
+<h1>Student Registration Form</h1>
+<form id="f">
+<fieldset><legend>Personal details</legend>
+<label>Full name<input name="name" required autocomplete="name"></label>
+<label>Date of birth<input type="date" name="dob" required></label>
+<label>Gender<select name="gender" required><option value="">Select</option><option>Female</option><option>Male</option><option>Other</option></select></label>
+<label>Mobile number<input type="tel" name="phone" pattern="[6-9][0-9]{9}" maxlength="10" title="Enter a 10-digit mobile number" required></label>
+<label class="full">Email<input type="email" name="email" required></label>
+<label class="full">Address<textarea name="address" rows="3" required></textarea></label>
+</fieldset>
+<fieldset><legend>Academic details</legend>
+<label>Register number<input name="regno" required></label>
+<label>Department<select name="dept" required><option value="">Select</option><option>IT</option><option>CSE</option><option>ECE</option><option>EEE</option><option>Mechanical</option><option>Civil</option></select></label>
+<label>Year<select name="year" required><option value="">Select</option><option>1st year</option><option>2nd year</option><option>3rd year</option><option>4th year</option></select></label>
+<label>12th percentage<input type="number" name="marks" min="0" max="100" step="0.01" required></label>
+</fieldset>
+<label class="check"><input type="checkbox" required> The details above are correct</label>
+<p><button type="button" id="go">Register</button> <button type="reset">Clear</button></p>
+<p id="msg" role="status"></p>
+</form>
+</main>
+<script>
+const f=document.getElementById('f'),msg=document.getElementById('msg');
+function register(){
+  if(!f.reportValidity())return;
+  msg.textContent='Registration successful, '+f.elements.name.value+'!';
+}
+document.getElementById('go').addEventListener('click',register);
+f.addEventListener('submit',e=>{e.preventDefault();register();});
+f.addEventListener('reset',()=>msg.textContent='');
+</script>
+</body>
+</html>
